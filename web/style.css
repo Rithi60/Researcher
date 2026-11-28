@@ -1,0 +1,56 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 16px;
+  background: #f7f8fa;
+  color: #1f2937;
+}
+
+header {
+  margin-bottom: 14px;
+}
+
+h1 {
+  margin: 0 0 8px 0;
+  font-size: 24px;
+}
+
+.search-bar {
+  display: flex;
+  gap: 8px;
+  max-width: 520px;
+}
+
+input {
+  flex: 1;
+  padding: 8px 10px;
+  font-size: 14px;
+}
+
+button {
+  padding: 8px 14px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+main {
+  display: flex;
+  gap: 16px;
+  height: 520px;
+}
+
+#graph {
+  flex: 3;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+}
+
+#details {
+  flex: 1;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  padding: 12px;
+  overflow-y: auto;
+}

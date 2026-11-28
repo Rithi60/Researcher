@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Researcher - Paper Connection Graph</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Researcher</h1>
+    <div class="search-bar">
+      <input id="queryInput" type="text" placeholder="Search papers (e.g., machine learning)..." />
+      <button id="searchBtn" type="button">Search</button>
+    </div>
+    <p id="statusText">Enter a topic and click Search.</p>
+  </header>
+
+  <main>
+    <div id="graph"></div>
+    <aside id="details">
+      <h2>Paper Details</h2>
+      <p id="paperInfo">Click a node in the graph to see details.</p>
+    </aside>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
