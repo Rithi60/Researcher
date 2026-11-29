@@ -183,7 +183,7 @@ public class OpenAlexClient {
                 .replace("\\r", " ")
                 .replace("\\t", " ");
 
-        // Decode \uXXXX sequences from OpenAlex (e.g., \u011f -> ğ) so names render cleanly
+        // Decode 4-digit hex unicode escapes from OpenAlex so author and title characters render cleanly
         Matcher m = Pattern.compile("\\\\u([0-9a-fA-F]{4})").matcher(unescaped);
         StringBuffer sb = new StringBuffer();
         while (m.find()) {
