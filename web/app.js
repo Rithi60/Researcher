@@ -8,7 +8,10 @@ const savedList = document.getElementById("savedList");
 let network = null;
 let paperLookup = {};
 let selectedPaper = null;
-let savedPapers = JSON.parse(localStorage.getItem("researcherSaved") || "[]");
+
+// Reset saved collection on every page load so reloads start clean
+localStorage.removeItem("researcherSaved");
+let savedPapers = [];
 
 renderSavedList();
 
