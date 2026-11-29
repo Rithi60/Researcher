@@ -9,7 +9,7 @@ let paperLookup = {};
 async function runSearch() {
   const q = queryInput.value.trim();
   if (!q) {
-    statusText.textContent = "Please type a search query first.";
+    statusText.textContent = "Please enter a topic or paper title first.";
     return;
   }
 
@@ -35,9 +35,10 @@ async function runSearch() {
     }
 
     drawGraph(data.papers, data.edges || []);
-    statusText.textContent = "Showing " + data.papers.length + " papers and " + (data.edges ? data.edges.length : 0) + " connections.";
+    statusText.textContent =
+      "Loaded " + data.papers.length + " papers and " + (data.edges ? data.edges.length : 0) + " connections.";
   } catch (err) {
-    statusText.textContent = "Could not reach backend server.";
+    statusText.textContent = "Could not connect to local server. Is Main running?";
   }
 }
 
@@ -45,7 +46,7 @@ function drawGraph(papers, edges) {
   const nodes = new vis.DataSet(
     papers.map((p) => ({
       id: p.id,
-      label: p.title.length > 35 ? p.title.slice(0, 35) + "..." : p.title,
+      label: p.title.length > 32 ? p.title.slice(0, 32) + "..." : p.title,
       title: p.title
     }))
   );
@@ -68,12 +69,13 @@ function drawGraph(papers, edges) {
     if (params.nodes.length > 0) {
       const p = paperLookup[params.nodes[0]];
       if (p) {
+        const authorList = p.authors.length > 0 ? p.authors.join(", ") : "Unknown";
         paperInfo.innerHTML =
           "<strong>" + p.title + "</strong><br><br>" +
           "<b>Year:</b> " + p.year + "<br>" +
           "<b>Topic:</b> " + p.topic + "<br>" +
           "<b>Citations:</b> " + p.citations + "<br>" +
-          "<b>Authors:</b> " + p.authors.join(", ");
+          "<b>Authors:</b> " + authorList;
       }
     }
   });
