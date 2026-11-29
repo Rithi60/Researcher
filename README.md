@@ -1,39 +1,32 @@
-# CS193-project
-
 # Researcher
 
-## Project Goal
-It is an interactive web platform designed to help students and researchers visually explore connections between academic papers, authors, and research topics using graph data structures.
+Search academic papers and view visual connections based on shared authors and topics.
 
-## System Diagram
-![System Architecture Diagram](flowchart.drawio.png)
+## The Problem
 
-## Design Documents
-- [Eisenhower Matrix (PDF)](EisenhowerMatrix.pdf)
+Academic papers connect through co-authors and shared topics, but those overlaps are hard to spot when reading search lists one by one. Researcher queries OpenAlex and displays connections between papers in an interactive graph.
 
-## MVP Scope
-Academic Paper Search: Search for research papers by entering a topic or keyword.
-Paper Information: View paper titles, authors, publication years, and available abstracts.
-Research Connections: Identify relationships between papers based on shared authors, topics, and citations.
-Interactive Network Graph: Visualize papers as nodes and their relationships as connecting edges.
-Paper Exploration: Select individual nodes to view additional information about a paper.
+## How It Works
+
+A local Java HTTP server (`Main`) serves the web interface from `web/` and handles `/api/search?q=<query>`. `OpenAlexClient` fetches matching works from OpenAlex and parses them into `Paper` objects, `GraphBuilder` checks pairs of papers for shared authors or topics, and `app.js` renders the network with `vis-network` while letting users save papers into a collection.
 
 ## Tech Stack
-- Java 25
-- HTML
-- CSS
-- JavaScript
-- Java HttpClient
-- Jackson
-- Java HttpServer
-- vis-network
-- OpenAlex API
-- Git and GitHub
 
-## Schedule & Future Plans
-Future improvements include:
-- Adding filters for publication year and research topics.
-- Allowing users to save papers and organize them into collections.
-- Implementing advanced graph exploration to discover multiple levels of connections.
-- Comparing research trends across different years.
-- Adding user accounts and personalized paper recommendations.
+- **Language:** Java (JDK 11+), HTML, CSS, JavaScript
+- **Libraries:** Java built-in `HttpClient` and `com.sun.net.httpserver.HttpServer`, `vis-network` via CDN
+- **External API:** OpenAlex REST API
+- **Data Storage:** Browser `localStorage` for saved paper collections (and `cache/` directory in repo)
+
+## Setup and Running
+
+### Prerequisites
+- Java 11 or higher 
+- Internet access to query OpenAlex and load `vis-network`
+
+### Run Commands
+1. Clone the repo:
+   ```bash
+   git clone [https://github.com/Rithi60/Researcher.git](https://github.com/Rithi60/Researcher.git)
+   cd Researcher
+javac -d . src/*.java
+java Main
