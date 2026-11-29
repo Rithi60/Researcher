@@ -177,11 +177,21 @@ public class OpenAlexClient {
     }
 
     private String unescapeJson(String s) {
-        return s.replace("\\\"", "\"")
+        String unescaped = s.replace("\\\"", "\"")
                 .replace("\\\\", "\\")
                 .replace("\\n", " ")
                 .replace("\\r", " ")
                 .replace("\\t", " ");
+
+        // Decode \uXXXX sequences from OpenAlex (e.g., \u011f -> ğ) so names render cleanly
+        Matcher m = Pattern.compile("\\\\u([0-9a-fA-F]{4})").matcher(unescaped);
+        StringBuffer sb = new StringBuffer();
+        while (m.find()) {
+            char ch = (char) Integer.parseInt(m.group(1), 16);
+            m.appendReplacement(sb, Matcher.quoteReplacement(String.valueOf(ch)));
+        }
+        m.appendTail(sb);
+        return sb.toString();
     }
 
     private String cleanText(String s) {
