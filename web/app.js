@@ -2,9 +2,33 @@ const queryInput = document.getElementById("queryInput");
 const searchBtn = document.getElementById("searchBtn");
 const statusText = document.getElementById("statusText");
 const paperInfo = document.getElementById("paperInfo");
+const saveBtn = document.getElementById("saveBtn");
+const savedList = document.getElementById("savedList");
 
 let network = null;
 let paperLookup = {};
+let selectedPaper = null;
+let savedPapers = JSON.parse(localStorage.getItem("researcherSaved") || "[]");
+
+renderSavedList();
+
+function renderSavedList() {
+  savedList.innerHTML = "";
+  for (const title of savedPapers) {
+    const li = document.createElement("li");
+    li.textContent = title;
+    savedList.appendChild(li);
+  }
+}
+
+saveBtn.addEventListener("click", () => {
+  if (!selectedPaper) return;
+  if (!savedPapers.includes(selectedPaper.title)) {
+    savedPapers.push(selectedPaper.title);
+    localStorage.setItem("researcherSaved", JSON.stringify(savedPapers));
+    renderSavedList();
+  }
+});
 
 async function runSearch() {
   const q = queryInput.value.trim();
@@ -15,6 +39,8 @@ async function runSearch() {
 
   statusText.textContent = "Searching OpenAlex...";
   paperLookup = {};
+  selectedPaper = null;
+  saveBtn.style.display = "none";
 
   try {
     const res = await fetch("/api/search?q=" + encodeURIComponent(q));
@@ -69,6 +95,8 @@ function drawGraph(papers, edges) {
     if (params.nodes.length > 0) {
       const p = paperLookup[params.nodes[0]];
       if (p) {
+        selectedPaper = p;
+        saveBtn.style.display = "inline-block";
         const authorList = p.authors.length > 0 ? p.authors.join(", ") : "Unknown";
         paperInfo.innerHTML =
           "<strong>" + p.title + "</strong><br><br>" +
