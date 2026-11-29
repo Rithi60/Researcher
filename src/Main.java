@@ -15,7 +15,7 @@ public class Main {
         OpenAlexClient client = new OpenAlexClient();
         GraphBuilder graphBuilder = new GraphBuilder();
 
-        HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
+        HttpServer server = HttpServer.create(new InetSocketAddress(8081), 0);
 
         server.createContext("/", exchange -> {
             String path = exchange.getRequestURI().getPath();
@@ -66,7 +66,7 @@ public class Main {
         });
 
         server.start();
-        System.out.println("Running at http://localhost:8080");
+        System.out.println("Running at http://localhost:8081");
     }
 
     private static String buildJson(List<Paper> papers, List<GraphBuilder.Edge> edges) {
