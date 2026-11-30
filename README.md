@@ -20,7 +20,7 @@ A local Java HTTP server (`Main`) serves the web interface from `web/` and handl
 ## Setup and Running
 
 ### Prerequisites
-- Java 11 or higher 
+- Java 11 or higher
 - Internet access to query OpenAlex and load `vis-network`
 
 ### Run Commands
@@ -28,5 +28,20 @@ A local Java HTTP server (`Main`) serves the web interface from `web/` and handl
    ```bash
    git clone [https://github.com/Rithi60/Researcher.git](https://github.com/Rithi60/Researcher.git)
    cd Researcher
-javac -d . src/*.java
-java Main
+   ```
+2. Compile and start the server (runs on `http://localhost:8081`):
+   ```bash
+   javac -d . src/*.java
+   java Main
+   ```
+
+## Roadmap
+- [x] Search academic papers by title or keyword using the OpenAlex API
+- [x] Build shared-author and shared-topic edges and visualize the paper network
+- [x] Inspect paper details and save papers to a collection
+- [ ] Create multiple named collections that persist across sessions
+- [ ] Filter papers by publication year or minimum citation count
+- [ ] Expand the graph dynamically when clicking into a paper's citations
+
+## Demo
+- Video Walkthrough: [Link coming soon]
