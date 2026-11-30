@@ -10,11 +10,13 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.List;
 
+// Runs the local HTTP server on port 8081 to serve static frontend files and /api/search
 public class Main {
     public static void main(String[] args) throws IOException {
         OpenAlexClient client = new OpenAlexClient();
         GraphBuilder graphBuilder = new GraphBuilder();
 
+        // Port 8081 avoids collisions with local services/containers already using port 8080
         HttpServer server = HttpServer.create(new InetSocketAddress(8081), 0);
 
         server.createContext("/", exchange -> {
@@ -69,6 +71,7 @@ public class Main {
         System.out.println("Running at http://localhost:8081");
     }
 
+    // Builds the JSON payload manually so the project stays dependency-free on standard JDK classes
     private static String buildJson(List<Paper> papers, List<GraphBuilder.Edge> edges) {
         StringBuilder sb = new StringBuilder();
         sb.append("{\"papers\":[");
@@ -112,6 +115,7 @@ public class Main {
     }
 
     private static void sendResponse(HttpExchange exchange, int code, String type, String body) throws IOException {
+        // Measure UTF-8 byte length rather than char count so non-ASCII characters never truncate responses
         byte[] bytes = body.getBytes(StandardCharsets.UTF_8);
         exchange.getResponseHeaders().set("Content-Type", type + "; charset=UTF-8");
         exchange.sendResponseHeaders(code, bytes.length);

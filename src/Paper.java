@@ -1,6 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 
+// Holds the parsed OpenAlex metadata needed for graph nodes and the details sidebar
 public class Paper {
     public String id;
     public String title;
@@ -15,6 +16,7 @@ public class Paper {
         this.year = year;
         this.topic = topic;
         this.citations = citations;
+        // Default to an empty list so callers never hit a NullPointerException when iterating authors
         this.authors = authors != null ? authors : new ArrayList<>();
     }
 }

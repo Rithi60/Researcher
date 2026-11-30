@@ -20,6 +20,7 @@ public class GraphBuilder {
             return edges;
         }
 
+        // Start j at i + 1 so each unique pair is checked once without self-loops or duplicate edges
         for (int i = 0; i < papers.size(); i++) {
             for (int j = i + 1; j < papers.size(); j++) {
                 Paper a = papers.get(i);
@@ -35,9 +36,11 @@ public class GraphBuilder {
                     }
                 }
 
+                // Ignore the "General" fallback so papers with missing topic metadata do not all link together
                 boolean sameTopic = a.topic != null && !a.topic.equals("General")
                         && a.topic.equalsIgnoreCase(b.topic);
 
+                // Prefer shared author over topic when both match since co-authorship is a stronger link
                 if (sharedAuthor != null) {
                     edges.add(new Edge(a.id, b.id, "Shared author: " + sharedAuthor));
                 } else if (sameTopic) {
