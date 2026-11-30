@@ -44,4 +44,4 @@ A local Java HTTP server (`Main`) serves the web interface from `web/` and handl
 - [ ] Expand the graph dynamically when clicking into a paper's citations
 
 ## Demo
-- Video Walkthrough: [Link coming soon]
+- Video Walkthrough: https://youtu.be/2aCtOt6T-To
